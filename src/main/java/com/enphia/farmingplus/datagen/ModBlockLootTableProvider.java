@@ -34,7 +34,7 @@ public class ModBlockLootTableProvider extends FabricBlockLootTableProvider {
 				.rolls(ConstantLootNumberProvider.create(1.0F))
 				.conditionally(builder)
 				.with(ItemEntry.builder(ModItems.TOMATO))
-				.apply(ApplyBonusLootFunction.binomialWithBonusCount(fortune, 0.125F, 1).build());
+				.apply(ApplyBonusLootFunction.binomialWithBonusCount(fortune, 0.125F, 0).build());
 
 		this.addDrop(ModBlocks.TOMATO_CROP, this.cropDrops(ModBlocks.TOMATO_CROP, ModItems.TOMATO, ModItems.TOMATO_SEEDS, builder).pool(poolBuilder));
 	}

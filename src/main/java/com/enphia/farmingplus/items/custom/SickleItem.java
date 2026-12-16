@@ -53,7 +53,8 @@ public class SickleItem extends Item {
 			BlockState neighborState = world.getBlockState(pos2);
 
 			if (neighborState.getBlock() instanceof CropBlock neighborCropBlock && neighborCropBlock.isMature(neighborState)) {
-				world.breakBlock(pos2, true);
+				Block.dropStacks(neighborState, world, pos2, null, miner, stack);
+				world.breakBlock(pos2, false);
 				damageCount++;
 			}
 		}
