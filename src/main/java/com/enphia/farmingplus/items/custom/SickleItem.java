@@ -9,6 +9,7 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.ItemUsageContext;
 import net.minecraft.util.ActionResult;
+import net.minecraft.util.Hand;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 
@@ -44,6 +45,8 @@ public class SickleItem extends Item {
 			}
 		}
 
+		int damageCount = 1;
+
 		// Check if the block is a crop and if it is mature
 		if (!(state.getBlock() instanceof CropBlock cropBlock) || !cropBlock.isMature(state) || !isOnFarmland(world, pos)) return super.postMine(stack, world, state, pos, miner);
 
@@ -54,8 +57,11 @@ public class SickleItem extends Item {
 
 			if (neighborState.getBlock() instanceof CropBlock neighborCropBlock && neighborCropBlock.isMature(neighborState)) {
 				world.breakBlock(pos2, true);
+				damageCount++;
 			}
 		}
+
+		stack.damage(damageCount, miner, Hand.MAIN_HAND);
 
 		return super.postMine(stack, world, state, pos, miner);
 	}

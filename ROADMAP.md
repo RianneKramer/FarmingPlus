@@ -8,7 +8,7 @@ Core split: **farmland is for bulk** (grains, sickle, fertilizer), **planters ar
 - [x] Tomato crop, seeds (from short and tall grass), tomato soup
 
 ## Farming Plus, in build order
-- [ ] **Sickle**: harvests a 3x3, ripe crops only, farmland only (not planters). Does not replant (maybe an enchantment later).
+- [x] **Sickle**: harvests a 3x3, ripe crops only, farmland only (not planters). Does not replant (maybe an enchantment later).
 - [ ] **Fortune on harvesting tools**: sickle, later pruning shears, field knife. A custom harvest enchantment can come later.
 - [ ] **Planter**: better yield for vegetables (tomatoes, radishes, carrots, onions, garlic). Any crop can grow on either soil, only the yield differs:
 
