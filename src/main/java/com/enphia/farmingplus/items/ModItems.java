@@ -17,7 +17,7 @@ public class ModItems {
 	public static final Item TOMATO = register("tomato", Item::new, new Item.Settings().food(ModFoodComponents.TOMATO));
 	public static final Item TOMATO_SEEDS = register("tomato_seeds", settings -> new BlockItem(ModBlocks.TOMATO_CROP, settings), new Item.Settings().useItemPrefixedTranslationKey());
 	public static final Item TOMATO_SOUP = register("tomato_soup", Item::new, new Item.Settings().food(ModFoodComponents.TOMATO_SOUP).useRemainder(Items.BOWL).maxCount(1));
-	public static final Item SICKLE = register("sickle", SickleItem::new, new Item.Settings().maxDamage(250));
+	public static final Item SICKLE = register("sickle", SickleItem::new, new Item.Settings().maxDamage(250).enchantable(14));
 
 	public static Item register(String name, Function<Item.Settings, Item> itemFactory, Item.Settings settings) {
 		// Create item key

@@ -2,13 +2,10 @@ package com.enphia.farmingplus.items.custom;
 
 import java.util.ArrayList;
 import java.util.List;
-
 import net.minecraft.block.*;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
-import net.minecraft.item.ItemUsageContext;
-import net.minecraft.util.ActionResult;
 import net.minecraft.util.Hand;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
@@ -24,8 +21,8 @@ public class SickleItem extends Item {
 
 	@Override
 	public boolean canMine(ItemStack stack, BlockState state, World world, BlockPos pos, LivingEntity user) {
-        return state.getBlock() instanceof CropBlock cropBlock && cropBlock.isMature(state) && isOnFarmland(world, pos);
-    }
+		return state.getBlock() instanceof CropBlock cropBlock && cropBlock.isMature(state) && isOnFarmland(world, pos);
+	}
 
 	@Override
 	public float getMiningSpeed(ItemStack stack, BlockState state) {
