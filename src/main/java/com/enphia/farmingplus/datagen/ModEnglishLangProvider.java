@@ -1,0 +1,21 @@
+package com.enphia.farmingplus.datagen;
+
+import java.util.concurrent.CompletableFuture;
+import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
+import net.fabricmc.fabric.api.datagen.v1.provider.FabricLanguageProvider;
+import net.minecraft.registry.RegistryWrapper;
+
+public class ModEnglishLangProvider extends FabricLanguageProvider {
+	public ModEnglishLangProvider(FabricDataOutput dataOutput, CompletableFuture<RegistryWrapper.WrapperLookup> registryLookup) {
+		super(dataOutput, "en_us", registryLookup);
+	}
+
+	@Override
+	public void generateTranslations(RegistryWrapper.WrapperLookup registryLookup, TranslationBuilder translationBuilder) {
+		translationBuilder.add("item.farmingplus.tomato", "Tomato");
+		translationBuilder.add("item.farmingplus.tomato_seeds", "Tomato Seeds");
+		translationBuilder.add("item.farmingplus.tomato_soup", "Tomato Soup");
+
+		translationBuilder.add("block.farmingplus.tomato_crop", "Tomato Crop");
+	}
+}

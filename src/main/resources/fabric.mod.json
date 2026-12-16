@@ -1,0 +1,37 @@
+{
+	"schemaVersion": 1,
+	"id": "farmingplus",
+	"version": "${version}",
+	"name": "FarmingPlus",
+	"description": "This is an example description! Tell everyone what your mod is about!",
+	"authors": [
+		"Me!"
+	],
+	"contact": {
+		"homepage": "https://fabricmc.net/",
+		"sources": "https://github.com/FabricMC/fabric-example-mod"
+	},
+	"license": "All-Rights-Reserved",
+	"icon": "assets/farmingplus/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.enphia.farmingplus.FarmingPlus"
+		],
+		"fabric-datagen": [
+			"com.enphia.farmingplus.FarmingPlusDataGenerator"
+		],
+		"client": [
+			"com.enphia.farmingplus.FarmingPlusClient"
+		]
+	},
+	"mixins": [
+		"farmingplus.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~1.21.11",
+		"java": ">=21",
+		"fabric-api": "*"
+	}
+}

@@ -1,0 +1,32 @@
+package com.enphia.farmingplus.datagen;
+
+import com.enphia.farmingplus.blocks.ModBlocks;
+import com.enphia.farmingplus.blocks.crops.TomatoCropBlock;
+import com.enphia.farmingplus.items.ModItems;
+import net.fabricmc.fabric.api.client.datagen.v1.provider.FabricModelProvider;
+import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
+import net.minecraft.client.data.BlockStateModelGenerator;
+import net.minecraft.client.data.ItemModelGenerator;
+import net.minecraft.client.data.Models;
+
+public class ModModelProvider extends FabricModelProvider {
+	public ModModelProvider(FabricDataOutput output) {
+		super(output);
+	}
+
+	@Override
+	public void generateBlockStateModels(BlockStateModelGenerator blockStateModelGenerator) {
+		blockStateModelGenerator.registerCrop(ModBlocks.TOMATO_CROP, TomatoCropBlock.AGE, 0,0,1,1,2,2,2,3);
+	}
+
+	@Override
+	public void generateItemModels(ItemModelGenerator itemModelGenerator) {
+		itemModelGenerator.register(ModItems.TOMATO, Models.GENERATED);
+		itemModelGenerator.register(ModItems.TOMATO_SOUP, Models.GENERATED);
+	}
+
+	@Override
+	public String getName() {
+		return "Farming Plus Models";
+	}
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:bowl",
+    "farmingplus:tomato",
+    "farmingplus:tomato"
+  ],
+  "result": {
+    "count": 1,
+    "id": "farmingplus:tomato_soup"
+  }
+}
