@@ -2,8 +2,10 @@ package com.enphia.farmingplus.items;
 
 import com.enphia.farmingplus.FarmingPlus;
 import com.enphia.farmingplus.blocks.ModBlocks;
+import com.enphia.farmingplus.components.ModComponents;
 import com.enphia.farmingplus.items.custom.PruningShearsItem;
 import com.enphia.farmingplus.items.custom.SickleItem;
+import com.enphia.farmingplus.items.custom.WateringCanItem;
 import java.util.function.Function;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.minecraft.item.*;
@@ -20,6 +22,9 @@ public class ModItems {
 	public static final Item TOMATO_SOUP = register("tomato_soup", Item::new, new Item.Settings().food(ModFoodComponents.TOMATO_SOUP).useRemainder(Items.BOWL).maxCount(1));
 	public static final Item SICKLE = register("sickle", SickleItem::new, new Item.Settings().maxDamage(250).enchantable(14));
 	public static final Item PRUNING_SHEARS = register("pruning_shears", PruningShearsItem::new, new Item.Settings().maxDamage(238).enchantable(14));
+	public static final Item WATERING_CAN = register("watering_can", WateringCanItem::new, new Item.Settings().maxCount(1).component(ModComponents.WATER_LEVEL, 0));
+
+	public static final Item SPRINKLER_HEAD = register("sprinkler_head", Item::new, new Item.Settings());
 
 	public static Item register(String name, Function<Item.Settings, Item> itemFactory, Item.Settings settings) {
 		// Create item key
@@ -47,6 +52,11 @@ public class ModItems {
 		ItemGroupEvents.modifyEntriesEvent(ItemGroups.TOOLS).register(entries -> {
 			entries.add(SICKLE);
 			entries.add(PRUNING_SHEARS);
+			entries.add(WATERING_CAN);
+		});
+
+		ItemGroupEvents.modifyEntriesEvent(ItemGroups.INGREDIENTS).register(entries -> {
+			entries.add(SPRINKLER_HEAD);
 		});
 	}
 }

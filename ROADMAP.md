@@ -18,8 +18,10 @@ Core split: **farmland is for bulk** (grains, sickle, fertilizer), **planters ar
   | Vegetables, e.g. carrots | 2 | e.g. 5 |
 
 - [x] **Planter recipe** (the planter is currently only obtainable from the creative tab)
-- [ ] **Watering can**: used on a planted crop in a planter for better yield. Planters only for now. Decisions:
+- [~] **Watering can** (done: item, fill from water and cauldron, bar and tooltip, watering a planter crop, +1 tomato on harvest and prune, resets on prune, recipe with a new Sprinkler Head crafting item. To do: water particles): used on a planted crop in a planter for better yield. Planters only for now. Decisions:
+  - Recipe: bucket + iron nugget + **Sprinkler Head** (a plain crafting item, no behaviour, made from 3 iron ingots in a diagonal).
   - The can has a capacity (e.g. 8 uses, stored on the item) and is refilled by right-clicking water or a water cauldron. A cauldron gives up water in proportion to how much the can has room for.
+  - Cauldron refill: one right-click fills the can completely and takes 1 cauldron level (a full cauldron = 24 waterings). Nothing happens if the can is already full.
   - Watering gives +1 tomato at harvest and on pruning (a yield bonus, not faster growth; speed is fertilizer's job).
   - State is a `WATERED` boolean block property on the crop. If it ever needs more than on/off, move it to a block entity. Datagen's `registerCrop` only knows `AGE`, so it needs adjusting.
   - Watered resets on harvest and on pruning.

@@ -53,6 +53,23 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 						.input('S', ItemTags.WOODEN_SLABS)
 						.criterion("has_wooden_slabs", conditionsFromTag(ItemTags.WOODEN_SLABS))
 						.offerTo(exporter);
+
+				createShaped(RecipeCategory.MISC, ModItems.SPRINKLER_HEAD, 1)
+						.pattern("  I")
+						.pattern(" I ")
+						.pattern("  I")
+						.input('I', Items.IRON_INGOT)
+						.criterion(hasItem(Items.IRON_INGOT), conditionsFromItem(Items.IRON_INGOT))
+						.offerTo(exporter);
+
+				createShaped(RecipeCategory.MISC, ModItems.WATERING_CAN, 1)
+						.pattern(" S")
+						.pattern("BN")
+						.input('S', ModItems.SPRINKLER_HEAD)
+						.input('B', Items.BUCKET)
+						.input('N', Items.IRON_NUGGET)
+						.criterion(hasItem(ModItems.SPRINKLER_HEAD), conditionsFromItem(ModItems.SPRINKLER_HEAD))
+						.offerTo(exporter);
 			}
 		};
 	}

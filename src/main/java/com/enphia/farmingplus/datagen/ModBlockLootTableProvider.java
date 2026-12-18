@@ -53,7 +53,23 @@ public class ModBlockLootTableProvider extends FabricBlockLootTableProvider {
 				.with(ItemEntry.builder(ModItems.TOMATO))
 				.apply(SetCountLootFunction.builder(ConstantLootNumberProvider.create(3.0F)).build());
 
-		this.addDrop(ModBlocks.TOMATO_CROP, this.cropDrops(ModBlocks.TOMATO_CROP, ModItems.TOMATO, ModItems.TOMATO_SEEDS, builder).pool(poolBuilder).pool(planterPool));
+		BlockStatePropertyLootCondition.Builder wateredBuilder = BlockStatePropertyLootCondition.builder(
+				ModBlocks.TOMATO_CROP).properties(
+						StatePredicate.Builder.create().exactMatch(
+								TomatoCropBlock.WATERED, true));
+
+		LootPool.Builder wateredPool = LootPool.builder()
+				.rolls(ConstantLootNumberProvider.create(1.0F))
+				.conditionally(builder)
+				.conditionally(onPlanter)
+				.conditionally(wateredBuilder)
+				.with(ItemEntry.builder(ModItems.TOMATO))
+				.apply(SetCountLootFunction.builder(ConstantLootNumberProvider.create(1.0F)).build());
+
+		this.addDrop(ModBlocks.TOMATO_CROP, this.cropDrops(ModBlocks.TOMATO_CROP, ModItems.TOMATO, ModItems.TOMATO_SEEDS, builder)
+				.pool(poolBuilder)
+				.pool(planterPool)
+				.pool(wateredPool));
 
 		addDrop(ModBlocks.PLANTER);
 	}

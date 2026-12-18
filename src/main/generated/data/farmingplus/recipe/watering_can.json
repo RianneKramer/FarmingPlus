@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": "minecraft:bucket",
+    "N": "minecraft:iron_nugget",
+    "S": "farmingplus:sprinkler_head"
+  },
+  "pattern": [
+    " S",
+    "BN"
+  ],
+  "result": {
+    "count": 1,
+    "id": "farmingplus:watering_can"
+  }
+}

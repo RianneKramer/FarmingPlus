@@ -24,8 +24,11 @@ public class ModModelProvider extends FabricModelProvider {
 	public void generateItemModels(ItemModelGenerator itemModelGenerator) {
 		itemModelGenerator.register(ModItems.TOMATO, Models.GENERATED);
 		itemModelGenerator.register(ModItems.TOMATO_SOUP, Models.GENERATED);
+		itemModelGenerator.register(ModItems.SPRINKLER_HEAD, Models.GENERATED);
+
 		itemModelGenerator.register(ModItems.SICKLE, Models.HANDHELD);
 		itemModelGenerator.register(ModItems.PRUNING_SHEARS, Models.HANDHELD);
+		itemModelGenerator.register(ModItems.WATERING_CAN, Models.HANDHELD);
 	}
 
 	@Override

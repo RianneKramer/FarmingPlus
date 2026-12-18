@@ -1,6 +1,7 @@
 package com.enphia.farmingplus;
 
 import com.enphia.farmingplus.blocks.ModBlocks;
+import com.enphia.farmingplus.components.ModComponents;
 import com.enphia.farmingplus.items.ModItems;
 import com.enphia.farmingplus.utils.ModLootTableModifiers;
 import net.fabricmc.api.ModInitializer;
@@ -23,6 +24,8 @@ public class FarmingPlus implements ModInitializer {
 		// Proceed with mild caution.
 
 		LOGGER.info("Hello Fabric world!");
+
+		ModComponents.initialize();
 
 		ModBlocks.initialize();
 		ModItems.initialize();
