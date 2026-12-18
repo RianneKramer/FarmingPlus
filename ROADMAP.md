@@ -10,7 +10,7 @@ Core split: **farmland is for bulk** (grains, sickle, fertilizer), **planters ar
 ## Farming Plus, in build order
 - [x] **Sickle**: harvests a 3x3, ripe crops only, farmland only (not planters). Does not replant (maybe an enchantment later).
 - [x] **Fortune on harvesting tools**: sickle, later pruning shears, field knife. A custom harvest enchantment can come later.
-- [ ] **Planter**: better yield for vegetables (tomatoes, radishes, carrots, onions, garlic). Any crop can grow on either soil, only the yield differs:
+- [~] **Planter** (block, tomato planting and planter yield done; vanilla grains on a planter still to do): better yield for vegetables (tomatoes, radishes, carrots, onions, garlic). Any crop can grow on either soil, only the yield differs:
 
   | | Farmland | Planter |
   |---|---|---|
@@ -19,6 +19,8 @@ Core split: **farmland is for bulk** (grains, sickle, fertilizer), **planters ar
 
 - [ ] **Watering can**: used on a planted crop in a planter for better yield. Planters only for now. Lasts until the crop ripens and is harvested.
 - [ ] **Fertilizer**: applied to farmland *before* planting, speeds up growth. Used up when the crop ripens, then reapply.
+- [ ] **Pruning shears**: right-click a ripe tomato plant in a **planter** (not farmland, for now) to get a fixed 5 tomatoes. The plant goes back 2 growth stages instead of breaking (like a sweet berry bush), so it keeps producing. After roughly 5-10 prunings the plant breaks and must be replanted; each pruning has a random chance to destroy the plant. The shears lose 1 durability per pruning, unripe plants can't be pruned, and the age the plant drops back to is set per crop so it lines up with the sprites. Counts as a harvesting tool for Fortune.
+- [ ] **Skills** (big, needs saved player data, plan it after hydration-style data is understood): e.g. a Pruning skill that lowers the chance a plant breaks when pruned.
 - [ ] **Strawberry bush**: generates naturally, harvested without breaking; better yield in a planter.
 - [ ] **Fruit trees**: e.g. apple + sapling = apple tree sapling, with a higher apple yield than oak. Same idea for other fruits.
 

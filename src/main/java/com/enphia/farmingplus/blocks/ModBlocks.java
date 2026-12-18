@@ -3,11 +3,13 @@ package com.enphia.farmingplus.blocks;
 import com.enphia.farmingplus.FarmingPlus;
 import com.enphia.farmingplus.blocks.crops.TomatoCropBlock;
 import java.util.function.Function;
+import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.minecraft.block.AbstractBlock;
 import net.minecraft.block.Block;
 import net.minecraft.block.Blocks;
 import net.minecraft.item.BlockItem;
 import net.minecraft.item.Item;
+import net.minecraft.item.ItemGroups;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
 import net.minecraft.registry.RegistryKey;
@@ -16,6 +18,7 @@ import net.minecraft.util.Identifier;
 
 public class ModBlocks {
 	public static final Block TOMATO_CROP = register("tomato_crop", TomatoCropBlock::new, AbstractBlock.Settings.copy(Blocks.WHEAT), false);
+	public static final Block PLANTER = register("planter", Block::new, AbstractBlock.Settings.copy(Blocks.COMPOSTER), true);
 
 	private static Block register(String name, Function<Block.Settings, Block> blockFactory, Block.Settings settings, boolean shouldRegisterItem) {
 		RegistryKey<Block> blockKey = RegistryKey.of(RegistryKeys.BLOCK, Identifier.of(FarmingPlus.MOD_ID, name));
@@ -27,13 +30,15 @@ public class ModBlocks {
 		if (shouldRegisterItem) {
 			RegistryKey<Item> itemKey = RegistryKey.of(RegistryKeys.ITEM, Identifier.of(FarmingPlus.MOD_ID, name));
 
-			BlockItem blockItem = new BlockItem(block, new Item.Settings().registryKey(itemKey));
+			BlockItem blockItem = new BlockItem(block, new Item.Settings().useBlockPrefixedTranslationKey().registryKey(itemKey));
 			Registry.register(Registries.ITEM, itemKey, blockItem);
 		}
 		return block;
 	}
 
 	public static void initialize() {
-
+		ItemGroupEvents.modifyEntriesEvent(ItemGroups.FUNCTIONAL).register(entries -> {
+			entries.add(PLANTER);
+		});
 	}
 }

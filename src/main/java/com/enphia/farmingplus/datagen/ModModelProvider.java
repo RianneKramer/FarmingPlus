@@ -17,6 +17,7 @@ public class ModModelProvider extends FabricModelProvider {
 	@Override
 	public void generateBlockStateModels(BlockStateModelGenerator blockStateModelGenerator) {
 		blockStateModelGenerator.registerCrop(ModBlocks.TOMATO_CROP, TomatoCropBlock.AGE, 0,0,1,1,2,2,2,3);
+		blockStateModelGenerator.registerSimpleCubeAll(ModBlocks.PLANTER);
 	}
 
 	@Override

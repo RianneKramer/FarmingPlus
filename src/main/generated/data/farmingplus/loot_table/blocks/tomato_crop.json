@@ -93,6 +93,41 @@
         }
       ],
       "rolls": 1.0
+    },
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "block": "farmingplus:tomato_crop",
+          "condition": "minecraft:block_state_property",
+          "properties": {
+            "age": "7"
+          }
+        },
+        {
+          "condition": "minecraft:location_check",
+          "offsetY": -1,
+          "predicate": {
+            "block": {
+              "blocks": "farmingplus:planter"
+            }
+          }
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "farmingplus:tomato"
+        }
+      ],
+      "functions": [
+        {
+          "add": false,
+          "count": 2.5,
+          "function": "minecraft:set_count"
+        }
+      ],
+      "rolls": 1.0
     }
   ]
 }
