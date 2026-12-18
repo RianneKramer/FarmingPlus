@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "D": "minecraft:dirt",
+    "S": "#minecraft:wooden_slabs"
+  },
+  "pattern": [
+    "SDS",
+    "SDS",
+    "SSS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "farmingplus:planter"
+  }
+}

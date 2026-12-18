@@ -1,5 +1,6 @@
 package com.enphia.farmingplus.datagen;
 
+import com.enphia.farmingplus.blocks.ModBlocks;
 import com.enphia.farmingplus.items.ModItems;
 import java.util.concurrent.CompletableFuture;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
@@ -9,6 +10,7 @@ import net.minecraft.data.recipe.RecipeGenerator;
 import net.minecraft.item.Items;
 import net.minecraft.recipe.book.RecipeCategory;
 import net.minecraft.registry.RegistryWrapper;
+import net.minecraft.registry.tag.ItemTags;
 
 public class ModRecipeProvider extends FabricRecipeProvider {
 	public ModRecipeProvider(FabricDataOutput output, CompletableFuture<RegistryWrapper.WrapperLookup> registriesFuture) {
@@ -41,6 +43,15 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 						.input('I', Items.IRON_INGOT)
 						.input('S', Items.STICK)
 						.criterion(hasItem(Items.IRON_INGOT), conditionsFromItem(Items.IRON_INGOT))
+						.offerTo(exporter);
+
+				createShaped(RecipeCategory.MISC, ModBlocks.PLANTER, 1)
+						.pattern("SDS")
+						.pattern("SDS")
+						.pattern("SSS")
+						.input('D', Items.DIRT)
+						.input('S', ItemTags.WOODEN_SLABS)
+						.criterion("has_wooden_slabs", conditionsFromTag(ItemTags.WOODEN_SLABS))
 						.offerTo(exporter);
 			}
 		};
