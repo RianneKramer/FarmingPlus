@@ -17,12 +17,16 @@ Core split: **farmland is for bulk** (grains, sickle, fertilizer), **planters ar
   | Grains | 2 (base) | 1 |
   | Vegetables, e.g. carrots | 2 | e.g. 5 |
 
+- [ ] **Planter recipe** (the planter is currently only obtainable from the creative tab)
 - [ ] **Watering can**: used on a planted crop in a planter for better yield. Planters only for now. Lasts until the crop ripens and is harvested.
 - [ ] **Fertilizer**: applied to farmland *before* planting, speeds up growth. Used up when the crop ripens, then reapply.
-- [ ] **Pruning shears**: right-click a ripe tomato plant in a **planter** (not farmland, for now) to get a fixed 5 tomatoes. The plant goes back 2 growth stages instead of breaking (like a sweet berry bush), so it keeps producing. After roughly 5-10 prunings the plant breaks and must be replanted; each pruning has a random chance to destroy the plant. The shears lose 1 durability per pruning, unripe plants can't be pruned, and the age the plant drops back to is set per crop so it lines up with the sprites. Counts as a harvesting tool for Fortune.
+- [x] **Pruning shears**: right-click a ripe tomato plant in a **planter** (not farmland, for now) to get a fixed 5 tomatoes. The plant goes back 2 growth stages instead of breaking (like a sweet berry bush), so it keeps producing. After roughly 5-10 prunings the plant breaks and must be replanted; each pruning has a random chance to destroy the plant. The shears lose 1 durability per pruning, unripe plants can't be pruned, and the age the plant drops back to is set per crop so it lines up with the sprites. Counts as a harvesting tool for Fortune.
 - [ ] **Skills** (big, needs saved player data, plan it after hydration-style data is understood): e.g. a Pruning skill that lowers the chance a plant breaks when pruned.
 - [ ] **Strawberry bush**: generates naturally, harvested without breaking; better yield in a planter.
 - [ ] **Fruit trees**: e.g. apple + sapling = apple tree sapling, with a higher apple yield than oak. Same idea for other fruits.
+
+- [ ] **Seed extraction station**: some seeds drop from grass, others must be extracted from a naturally found crop in this workstation. Only interesting once there are more crops, so after a bigger variety exists.
+- [ ] **Seed and crop bundle**: a bundle that only holds seeds and crops. To be defined more clearly later.
 
 ## Cooking Plus (sibling mod, after the above)
 - [ ] Knife and food preparation (cut tomatoes for a BLT), workstations

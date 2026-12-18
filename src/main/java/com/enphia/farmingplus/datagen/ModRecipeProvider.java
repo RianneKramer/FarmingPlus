@@ -25,6 +25,23 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 						.input(ModItems.TOMATO, 2)
 						.criterion(hasItem(ModItems.TOMATO), conditionsFromItem(ModItems.TOMATO))
 						.offerTo(exporter);
+
+				createShaped(RecipeCategory.TOOLS, ModItems.SICKLE, 1)
+						.pattern(" II")
+						.pattern(" I ")
+						.pattern("S  ")
+						.input('I', Items.IRON_INGOT)
+						.input('S', Items.STICK)
+						.criterion(hasItem(Items.IRON_INGOT), conditionsFromItem(Items.IRON_INGOT))
+						.offerTo(exporter);
+
+				createShaped(RecipeCategory.TOOLS, ModItems.PRUNING_SHEARS, 1)
+						.pattern(" I")
+						.pattern("IS")
+						.input('I', Items.IRON_INGOT)
+						.input('S', Items.STICK)
+						.criterion(hasItem(Items.IRON_INGOT), conditionsFromItem(Items.IRON_INGOT))
+						.offerTo(exporter);
 			}
 		};
 	}

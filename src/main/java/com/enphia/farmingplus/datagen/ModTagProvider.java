@@ -15,6 +15,7 @@ public class ModTagProvider extends FabricTagProvider.ItemTagProvider {
 	@Override
 	protected void configure(RegistryWrapper.WrapperLookup registries) {
 		valueLookupBuilder(ItemTags.MINING_LOOT_ENCHANTABLE)
-				.add(ModItems.SICKLE);
+				.add(ModItems.SICKLE)
+				.add(ModItems.PRUNING_SHEARS);
 	}
 }
