@@ -1,6 +1,5 @@
 package com.enphia.farmingplus.blocks.crops;
 
-import com.enphia.farmingplus.FarmingPlus;
 import com.enphia.farmingplus.blocks.ModBlocks;
 import com.enphia.farmingplus.items.ModItems;
 import com.mojang.serialization.MapCodec;
