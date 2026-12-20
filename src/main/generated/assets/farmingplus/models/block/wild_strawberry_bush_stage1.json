@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "farmingplus:block/wild_strawberry_bush_stage1"
+  }
+}
