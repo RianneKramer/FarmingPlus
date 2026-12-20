@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/crop",
+  "textures": {
+    "crop": "farmingplus:block/strawberry_bush_stage3"
+  }
+}

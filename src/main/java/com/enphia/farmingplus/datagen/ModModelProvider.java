@@ -1,6 +1,7 @@
 package com.enphia.farmingplus.datagen;
 
 import com.enphia.farmingplus.blocks.ModBlocks;
+import com.enphia.farmingplus.blocks.crops.StrawberryBushBlock;
 import com.enphia.farmingplus.blocks.crops.TomatoCropBlock;
 import com.enphia.farmingplus.items.ModItems;
 import net.fabricmc.fabric.api.client.datagen.v1.provider.FabricModelProvider;
@@ -17,6 +18,7 @@ public class ModModelProvider extends FabricModelProvider {
 	@Override
 	public void generateBlockStateModels(BlockStateModelGenerator blockStateModelGenerator) {
 		blockStateModelGenerator.registerCrop(ModBlocks.TOMATO_CROP, TomatoCropBlock.AGE, 0,0,1,1,2,2,2,3);
+		blockStateModelGenerator.registerCrop(ModBlocks.STRAWBERRY_BUSH, StrawberryBushBlock.AGE, 0,0,1,1,2,2,2,3);
 		blockStateModelGenerator.registerSimpleCubeAll(ModBlocks.PLANTER);
 	}
 
@@ -24,6 +26,8 @@ public class ModModelProvider extends FabricModelProvider {
 	public void generateItemModels(ItemModelGenerator itemModelGenerator) {
 		itemModelGenerator.register(ModItems.TOMATO, Models.GENERATED);
 		itemModelGenerator.register(ModItems.TOMATO_SOUP, Models.GENERATED);
+		itemModelGenerator.register(ModItems.STRAWBERRY, Models.GENERATED);
+
 		itemModelGenerator.register(ModItems.SPRINKLER_HEAD, Models.GENERATED);
 
 		itemModelGenerator.register(ModItems.SICKLE, Models.HANDHELD);

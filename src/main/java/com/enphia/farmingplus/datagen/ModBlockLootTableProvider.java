@@ -1,13 +1,17 @@
 package com.enphia.farmingplus.datagen;
 
 import com.enphia.farmingplus.blocks.ModBlocks;
-import com.enphia.farmingplus.blocks.crops.TomatoCropBlock;
+import com.enphia.farmingplus.blocks.crops.PlanterCropBlock;
 import com.enphia.farmingplus.items.ModItems;
 import java.util.concurrent.CompletableFuture;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricBlockLootTableProvider;
+import net.minecraft.block.Block;
+import net.minecraft.block.CropBlock;
 import net.minecraft.enchantment.Enchantments;
+import net.minecraft.item.Item;
 import net.minecraft.loot.LootPool;
+import net.minecraft.loot.LootTable;
 import net.minecraft.loot.condition.BlockStatePropertyLootCondition;
 import net.minecraft.loot.condition.LocationCheckLootCondition;
 import net.minecraft.loot.condition.LootCondition;
@@ -29,50 +33,52 @@ public class ModBlockLootTableProvider extends FabricBlockLootTableProvider {
 
 	@Override
 	public void generate() {
-		BlockStatePropertyLootCondition.Builder builder = BlockStatePropertyLootCondition.builder(ModBlocks.TOMATO_CROP)
-				.properties(StatePredicate.Builder.create().exactMatch(TomatoCropBlock.AGE, TomatoCropBlock.MAX_AGE));
+		addDrop(ModBlocks.TOMATO_CROP, cropLootTable(ModBlocks.TOMATO_CROP, ModItems.TOMATO, ModItems.TOMATO_SEEDS));
+		addDrop(ModBlocks.STRAWBERRY_BUSH, cropLootTable(ModBlocks.STRAWBERRY_BUSH, ModItems.STRAWBERRY, ModItems.STRAWBERRY_SEEDS));
+
+		addDrop(ModBlocks.PLANTER);
+	}
+
+	// Loot table for a crop that grows in a planter: normal drops, +3 on a planter, +1 when watered.
+	private LootTable.Builder cropLootTable(Block crop, Item food, Item seeds) {
+		BlockStatePropertyLootCondition.Builder ripe = BlockStatePropertyLootCondition.builder(crop)
+				.properties(StatePredicate.Builder.create().exactMatch(CropBlock.AGE, CropBlock.MAX_AGE));
+
+		BlockStatePropertyLootCondition.Builder isWatered = BlockStatePropertyLootCondition.builder(crop)
+				.properties(StatePredicate.Builder.create().exactMatch(PlanterCropBlock.WATERED, true));
 
 		var fortune = this.registries.getOrThrow(RegistryKeys.ENCHANTMENT).getOrThrow(Enchantments.FORTUNE);
-		LootPool.Builder poolBuilder = LootPool.builder()
+		LootPool.Builder fortunePool = LootPool.builder()
 				.rolls(ConstantLootNumberProvider.create(1.0F))
-				.conditionally(builder)
-				.with(ItemEntry.builder(ModItems.TOMATO))
+				.conditionally(ripe)
+				.with(ItemEntry.builder(food))
 				.apply(ApplyBonusLootFunction.binomialWithBonusCount(fortune, 0.125F, 0).build());
 
-		var block = this.registries.getOrThrow(RegistryKeys.BLOCK);
+		var blocks = this.registries.getOrThrow(RegistryKeys.BLOCK);
 		LootCondition.Builder onPlanter = LocationCheckLootCondition.builder(
 				LocationPredicate.Builder.create().block(
-						BlockPredicate.Builder.create().blocks(block, ModBlocks.PLANTER)
+						BlockPredicate.Builder.create().blocks(blocks, ModBlocks.PLANTER)
 				), new BlockPos(0, -1, 0)
 		);
 
 		LootPool.Builder planterPool = LootPool.builder()
 				.rolls(ConstantLootNumberProvider.create(1.0F))
-				.conditionally(builder)
+				.conditionally(ripe)
 				.conditionally(onPlanter)
-				.with(ItemEntry.builder(ModItems.TOMATO))
+				.with(ItemEntry.builder(food))
 				.apply(SetCountLootFunction.builder(ConstantLootNumberProvider.create(3.0F)).build());
-
-		BlockStatePropertyLootCondition.Builder wateredBuilder = BlockStatePropertyLootCondition.builder(
-				ModBlocks.TOMATO_CROP).properties(
-						StatePredicate.Builder.create().exactMatch(
-								TomatoCropBlock.WATERED, true));
 
 		LootPool.Builder wateredPool = LootPool.builder()
 				.rolls(ConstantLootNumberProvider.create(1.0F))
-				.conditionally(builder)
+				.conditionally(ripe)
 				.conditionally(onPlanter)
-				.conditionally(wateredBuilder)
-				.with(ItemEntry.builder(ModItems.TOMATO))
+				.conditionally(isWatered)
+				.with(ItemEntry.builder(food))
 				.apply(SetCountLootFunction.builder(ConstantLootNumberProvider.create(1.0F)).build());
 
-		this.addDrop(ModBlocks.TOMATO_CROP, this.cropDrops(ModBlocks.TOMATO_CROP, ModItems.TOMATO, ModItems.TOMATO_SEEDS, builder)
-				.pool(poolBuilder)
+		return this.cropDrops(crop, food, seeds, ripe)
+				.pool(fortunePool)
 				.pool(planterPool)
-				.pool(wateredPool));
-
-		addDrop(ModBlocks.PLANTER);
+				.pool(wateredPool);
 	}
-
-
 }

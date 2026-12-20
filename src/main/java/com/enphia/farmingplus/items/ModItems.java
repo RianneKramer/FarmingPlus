@@ -24,6 +24,9 @@ public class ModItems {
 	public static final Item PRUNING_SHEARS = register("pruning_shears", PruningShearsItem::new, new Item.Settings().maxDamage(238).enchantable(14));
 	public static final Item WATERING_CAN = register("watering_can", WateringCanItem::new, new Item.Settings().maxCount(1).component(ModComponents.WATER_LEVEL, 0));
 
+	public static final Item STRAWBERRY = register("strawberry", Item::new, new Item.Settings());
+	public static final Item STRAWBERRY_SEEDS = register("strawberry_seeds", settings -> new BlockItem(ModBlocks.STRAWBERRY_BUSH, settings), new Item.Settings().useItemPrefixedTranslationKey());
+
 	public static final Item SPRINKLER_HEAD = register("sprinkler_head", Item::new, new Item.Settings());
 
 	public static Item register(String name, Function<Item.Settings, Item> itemFactory, Item.Settings settings) {
@@ -43,10 +46,12 @@ public class ModItems {
 		ItemGroupEvents.modifyEntriesEvent(ItemGroups.FOOD_AND_DRINK).register(entries -> {
 			entries.add(TOMATO);
 			entries.add(TOMATO_SOUP);
+			entries.add(STRAWBERRY);
 		});
 
 		ItemGroupEvents.modifyEntriesEvent(ItemGroups.NATURAL).register(entries -> {
 			entries.add(TOMATO_SEEDS);
+			entries.add(STRAWBERRY_SEEDS);
 		});
 
 		ItemGroupEvents.modifyEntriesEvent(ItemGroups.TOOLS).register(entries -> {

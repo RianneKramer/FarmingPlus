@@ -29,7 +29,12 @@ Core split: **farmland is for bulk** (grains, sickle, fertilizer), **planters ar
 - [ ] **Fertilizer**: applied to farmland *before* planting, speeds up growth. Used up when the crop ripens, then reapply.
 - [x] **Pruning shears**: right-click a ripe tomato plant in a **planter** (not farmland, for now) to get a fixed 5 tomatoes. The plant goes back 2 growth stages instead of breaking (like a sweet berry bush), so it keeps producing. After roughly 5-10 prunings the plant breaks and must be replanted; each pruning has a random chance to destroy the plant. The shears lose 1 durability per pruning, unripe plants can't be pruned, and the age the plant drops back to is set per crop so it lines up with the sprites. Counts as a harvesting tool for Fortune.
 - [ ] **Skills** (big, needs saved player data, plan it after hydration-style data is understood): e.g. a Pruning skill that lowers the chance a plant breaks when pruned.
-- [ ] **Strawberry bush**: generates naturally, harvested without breaking; better yield in a planter.
+- [ ] **Strawberry bush**: two blocks. Decisions:
+  - **Wild Strawberry Bush** generates naturally, spawning like a sweet berry bush. It behaves like one (growth stages, right-click harvest without breaking), with no thorns. It is the only source of strawberries and **strawberry seeds**. Once broken it can't be replanted.
+  - **Strawberry Bush** is planted from strawberry seeds like a crop, **planter only for now**, but harvested like a sweet berry bush (right-click when ripe, goes back a stage, doesn't break). No thorns.
+  - Pruning shears work on it: higher yield, with a chance to break the bush.
+  - 4 growth stages for each bush. Sprites are drawn by a subagent (see the sprite rules in memory); all code is written by Rianne.
+  - Build order: Strawberry Bush block first (testable with `/give`), then the wild bush and its harvesting, then world generation, then pruning.
 - [ ] **Fruit trees**: e.g. apple + sapling = apple tree sapling, with a higher apple yield than oak. Same idea for other fruits.
 
 - [ ] **Seed extraction station**: some seeds drop from grass, others must be extracted from a naturally found crop in this workstation. Only interesting once there are more crops, so after a bigger variety exists.

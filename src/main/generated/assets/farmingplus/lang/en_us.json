@@ -1,9 +1,12 @@
 {
   "block.farmingplus.planter": "Planter",
+  "block.farmingplus.strawberry_bush": "Strawberry Bush",
   "block.farmingplus.tomato_crop": "Tomato Crop",
   "item.farmingplus.pruning_shears": "Pruning Shears",
   "item.farmingplus.sickle": "Sickle",
   "item.farmingplus.sprinkler_head": "Sprinkler Head",
+  "item.farmingplus.strawberry": "Strawberry",
+  "item.farmingplus.strawberry_seeds": "Strawberry Seeds",
   "item.farmingplus.tomato": "Tomato",
   "item.farmingplus.tomato_seeds": "Tomato Seeds",
   "item.farmingplus.tomato_soup": "Tomato Soup",

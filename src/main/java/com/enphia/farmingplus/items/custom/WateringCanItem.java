@@ -1,6 +1,5 @@
 package com.enphia.farmingplus.items.custom;
 
-import com.enphia.farmingplus.FarmingPlus;
 import com.enphia.farmingplus.components.ModComponents;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.Blocks;
