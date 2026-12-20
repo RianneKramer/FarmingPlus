@@ -3,9 +3,8 @@ package com.enphia.farmingplus.blocks;
 import com.enphia.farmingplus.FarmingPlus;
 import com.enphia.farmingplus.blocks.crops.StrawberryBushBlock;
 import com.enphia.farmingplus.blocks.crops.TomatoCropBlock;
-import java.util.function.Function;
-
 import com.enphia.farmingplus.blocks.crops.WildStrawberryBushBlock;
+import java.util.function.Function;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.minecraft.block.AbstractBlock;
 import net.minecraft.block.Block;
