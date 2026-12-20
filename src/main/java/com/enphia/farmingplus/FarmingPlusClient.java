@@ -15,6 +15,7 @@ public class FarmingPlusClient implements ClientModInitializer {
 	public void onInitializeClient() {
 		BlockRenderLayerMap.putBlock(ModBlocks.TOMATO_CROP, BlockRenderLayer.CUTOUT);
 		BlockRenderLayerMap.putBlock(ModBlocks.STRAWBERRY_BUSH, BlockRenderLayer.CUTOUT);
+		BlockRenderLayerMap.putBlock(ModBlocks.WILD_STRAWBERRY_BUSH, BlockRenderLayer.CUTOUT);
 
 		// Runs every time any item's tooltip is built, so we only act on the watering can.
 		ItemTooltipCallback.EVENT.register((stack, context, flag, lines) -> {

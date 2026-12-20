@@ -9,6 +9,7 @@ import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.minecraft.client.data.BlockStateModelGenerator;
 import net.minecraft.client.data.ItemModelGenerator;
 import net.minecraft.client.data.Models;
+import net.minecraft.state.property.Properties;
 
 public class ModModelProvider extends FabricModelProvider {
 	public ModModelProvider(FabricDataOutput output) {
@@ -19,6 +20,9 @@ public class ModModelProvider extends FabricModelProvider {
 	public void generateBlockStateModels(BlockStateModelGenerator blockStateModelGenerator) {
 		blockStateModelGenerator.registerCrop(ModBlocks.TOMATO_CROP, TomatoCropBlock.AGE, 0,0,1,1,2,2,2,3);
 		blockStateModelGenerator.registerCrop(ModBlocks.STRAWBERRY_BUSH, StrawberryBushBlock.AGE, 0,0,1,1,2,2,2,3);
+
+		blockStateModelGenerator.registerTintableCrossBlockStateWithStages(ModBlocks.WILD_STRAWBERRY_BUSH, BlockStateModelGenerator.CrossType.NOT_TINTED, Properties.AGE_3, 0, 1, 2, 3);
+
 		blockStateModelGenerator.registerSimpleCubeAll(ModBlocks.PLANTER);
 	}
 

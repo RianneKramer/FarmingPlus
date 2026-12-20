@@ -36,6 +36,8 @@ public class ModBlockLootTableProvider extends FabricBlockLootTableProvider {
 		addDrop(ModBlocks.TOMATO_CROP, cropLootTable(ModBlocks.TOMATO_CROP, ModItems.TOMATO, ModItems.TOMATO_SEEDS));
 		addDrop(ModBlocks.STRAWBERRY_BUSH, cropLootTable(ModBlocks.STRAWBERRY_BUSH, ModItems.STRAWBERRY, ModItems.STRAWBERRY_SEEDS));
 
+		addDrop(ModBlocks.WILD_STRAWBERRY_BUSH, LootTable.builder());
+
 		addDrop(ModBlocks.PLANTER);
 	}
 

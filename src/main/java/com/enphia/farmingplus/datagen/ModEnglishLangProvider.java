@@ -25,6 +25,7 @@ public class ModEnglishLangProvider extends FabricLanguageProvider {
 
 		translationBuilder.add("block.farmingplus.tomato_crop", "Tomato Crop");
 		translationBuilder.add("block.farmingplus.strawberry_bush", "Strawberry Bush");
+		translationBuilder.add("block.farmingplus.wild_strawberry_bush", "Wild Strawberry Bush");
 
 		translationBuilder.add("block.farmingplus.planter", "Planter");
 	}
