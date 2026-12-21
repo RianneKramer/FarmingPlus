@@ -10,6 +10,7 @@ import net.minecraft.block.CropBlock;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
+import net.minecraft.particle.ParticleTypes;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.state.StateManager;
 import net.minecraft.state.property.BooleanProperty;
@@ -106,6 +107,13 @@ public abstract class PlanterCropBlock extends CropBlock {
 			if (!world.isClient()) {
 				world.setBlockState(pos, state.with(WATERED, true));
 				stack.set(ModComponents.WATER_LEVEL, stack.getOrDefault(ModComponents.WATER_LEVEL, 0) - 1);
+				if (world instanceof ServerWorld serverWorld) {
+					serverWorld.spawnParticles(ParticleTypes.SPLASH,
+							pos.getX() + .5, pos.getY() + 0.5F, pos.getZ() + .5,
+							10,
+							0.5F, 0.1F, 0.5F,
+							0.0F);
+				}
 			}
 			return ActionResult.SUCCESS;
 		}

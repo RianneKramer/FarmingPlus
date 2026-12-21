@@ -48,6 +48,7 @@ public class WateringCanItem extends Item {
 			if (!world.isClient()) {
 				ItemStack stack = user.getStackInHand(hand);
 				stack.set(ModComponents.WATER_LEVEL, MAX_WATER_LEVEL);
+				world.playSound(null, pos, SoundEvents.ITEM_BUCKET_FILL, SoundCategory.BLOCKS, 1.0F, 1.0F);
 			}
 			return ActionResult.SUCCESS;
 		}
