@@ -4,6 +4,7 @@ import com.enphia.farmingplus.blocks.ModBlocks;
 import com.enphia.farmingplus.components.ModComponents;
 import com.enphia.farmingplus.items.ModItems;
 import com.enphia.farmingplus.utils.ModLootTableModifiers;
+import com.enphia.farmingplus.worldgen.ModWorldGeneration;
 import net.fabricmc.api.ModInitializer;
 import net.minecraft.util.Identifier;
 import org.slf4j.Logger;
@@ -31,6 +32,8 @@ public class FarmingPlus implements ModInitializer {
 		ModItems.initialize();
 
 		ModLootTableModifiers.modifyLootTables();
+
+		ModWorldGeneration.initialize();
 	}
 
 	public static Identifier id(String path) {
