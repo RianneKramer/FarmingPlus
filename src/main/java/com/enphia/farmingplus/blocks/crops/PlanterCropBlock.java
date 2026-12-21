@@ -14,6 +14,7 @@ import net.minecraft.particle.ParticleTypes;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.state.StateManager;
 import net.minecraft.state.property.BooleanProperty;
+import net.minecraft.state.property.Properties;
 import net.minecraft.util.ActionResult;
 import net.minecraft.util.Hand;
 import net.minecraft.util.hit.BlockHitResult;
@@ -62,6 +63,9 @@ public abstract class PlanterCropBlock extends CropBlock {
 		if (world.getBlockState(pos).isOf(this) && wasWatered){
 			world.setBlockState(pos, world.getBlockState(pos).with(WATERED, true));
 		}
+		if (state.get(AGE) < MAX_AGE) {
+			world.setBlockState(pos, state.with(AGE, state.get(AGE) + 1), 2);
+		}
 	}
 
 	@Override
@@ -70,6 +74,11 @@ public abstract class PlanterCropBlock extends CropBlock {
 		super.randomTick(state, world, pos, random);
 		if (world.getBlockState(pos).isOf(this) && wasWatered){
 			world.setBlockState(pos, world.getBlockState(pos).with(WATERED, true));
+		}
+		if (state.get(AGE) < MAX_AGE) {
+			if (random.nextInt(5) == 0) {
+				world.setBlockState(pos, state.with(AGE, state.get(AGE) + 1), 2);
+			}
 		}
 	}
 
