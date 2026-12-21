@@ -3,13 +3,13 @@
 	"id": "farmingplus",
 	"version": "${version}",
 	"name": "FarmingPlus",
-	"description": "This is an example description! Tell everyone what your mod is about!",
+	"description": "Farming Plus adds new food sources, crops, items and all kinds of mechanics to the game to enhance the farming experience.",
 	"authors": [
-		"Me!"
+		"Enphia"
 	],
 	"contact": {
 		"homepage": "https://fabricmc.net/",
-		"sources": "https://github.com/FabricMC/fabric-example-mod"
+		"sources": "https://github.com/RianneKramer/FarmingPlus"
 	},
 	"license": "All-Rights-Reserved",
 	"icon": "assets/farmingplus/icon.png",
