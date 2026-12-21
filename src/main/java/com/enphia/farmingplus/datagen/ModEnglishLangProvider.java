@@ -1,6 +1,8 @@
 package com.enphia.farmingplus.datagen;
 
 import java.util.concurrent.CompletableFuture;
+
+import com.enphia.farmingplus.items.custom.WateringCanItem;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricLanguageProvider;
 import net.minecraft.registry.RegistryWrapper;
@@ -28,5 +30,7 @@ public class ModEnglishLangProvider extends FabricLanguageProvider {
 		translationBuilder.add("block.farmingplus.wild_strawberry_bush", "Wild Strawberry Bush");
 
 		translationBuilder.add("block.farmingplus.planter", "Planter");
+
+		translationBuilder.add("farmingplus.watering_can.tooltip", "Water: %s/%s");
 	}
 }

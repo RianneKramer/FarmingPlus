@@ -8,6 +8,7 @@ import com.enphia.farmingplus.items.custom.SickleItem;
 import com.enphia.farmingplus.items.custom.WateringCanItem;
 import java.util.function.Function;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
+import net.fabricmc.fabric.api.registry.CompostingChanceRegistry;
 import net.minecraft.item.*;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
@@ -17,14 +18,14 @@ import net.minecraft.util.Identifier;
 
 public class ModItems {
 
-	public static final Item TOMATO = register("tomato", Item::new, new Item.Settings().food(ModFoodComponents.TOMATO));
+	public static final Item TOMATO = register("tomato", Item::new, new Item.Settings().food(ModFoodComponents.BASE_FOOD));
 	public static final Item TOMATO_SEEDS = register("tomato_seeds", settings -> new BlockItem(ModBlocks.TOMATO_CROP, settings), new Item.Settings().useItemPrefixedTranslationKey());
 	public static final Item TOMATO_SOUP = register("tomato_soup", Item::new, new Item.Settings().food(ModFoodComponents.TOMATO_SOUP).useRemainder(Items.BOWL).maxCount(1));
 	public static final Item SICKLE = register("sickle", SickleItem::new, new Item.Settings().maxDamage(250).enchantable(14));
 	public static final Item PRUNING_SHEARS = register("pruning_shears", PruningShearsItem::new, new Item.Settings().maxDamage(238).enchantable(14));
 	public static final Item WATERING_CAN = register("watering_can", WateringCanItem::new, new Item.Settings().maxCount(1).component(ModComponents.WATER_LEVEL, 0));
 
-	public static final Item STRAWBERRY = register("strawberry", Item::new, new Item.Settings());
+	public static final Item STRAWBERRY = register("strawberry", Item::new, new Item.Settings().food(ModFoodComponents.BASE_FOOD));
 	public static final Item STRAWBERRY_SEEDS = register("strawberry_seeds", settings -> new BlockItem(ModBlocks.STRAWBERRY_BUSH, settings), new Item.Settings().useItemPrefixedTranslationKey());
 
 	public static final Item SPRINKLER_HEAD = register("sprinkler_head", Item::new, new Item.Settings());
@@ -63,5 +64,14 @@ public class ModItems {
 		ItemGroupEvents.modifyEntriesEvent(ItemGroups.INGREDIENTS).register(entries -> {
 			entries.add(SPRINKLER_HEAD);
 		});
+
+		compostingChance(TOMATO, 0.65F);
+		compostingChance(STRAWBERRY, 0.65F);
+		compostingChance(TOMATO_SEEDS, 0.3F);
+		compostingChance(STRAWBERRY_SEEDS, 0.3F);
+	}
+
+	private static void compostingChance(Item item, float chance) {
+		CompostingChanceRegistry.INSTANCE.add(item,chance);
 	}
 }

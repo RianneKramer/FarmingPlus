@@ -21,7 +21,7 @@ public class FarmingPlusClient implements ClientModInitializer {
 		ItemTooltipCallback.EVENT.register((stack, context, flag, lines) -> {
 			if (stack.isOf(ModItems.WATERING_CAN)) {
 				int level = stack.getOrDefault(ModComponents.WATER_LEVEL, 0);
-				lines.add(Text.literal("Water: " + level + "/" + WateringCanItem.MAX_WATER_LEVEL));
+				lines.add(Text.translatable("farmingplus.watering_can.tooltip", level, WateringCanItem.MAX_WATER_LEVEL));
 			}
 		});
 	}

@@ -3,6 +3,7 @@
   "block.farmingplus.strawberry_bush": "Strawberry Bush",
   "block.farmingplus.tomato_crop": "Tomato Crop",
   "block.farmingplus.wild_strawberry_bush": "Wild Strawberry Bush",
+  "farmingplus.watering_can.tooltip": "Water: %s/%s",
   "item.farmingplus.pruning_shears": "Pruning Shears",
   "item.farmingplus.sickle": "Sickle",
   "item.farmingplus.sprinkler_head": "Sprinkler Head",
