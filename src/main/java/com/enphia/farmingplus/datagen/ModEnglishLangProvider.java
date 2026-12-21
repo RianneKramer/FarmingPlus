@@ -1,8 +1,6 @@
 package com.enphia.farmingplus.datagen;
 
 import java.util.concurrent.CompletableFuture;
-
-import com.enphia.farmingplus.items.custom.WateringCanItem;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricLanguageProvider;
 import net.minecraft.registry.RegistryWrapper;
