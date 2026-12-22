@@ -1,6 +1,7 @@
 package com.enphia.farmingplus.blocks.crops;
 
 import com.enphia.farmingplus.blocks.ModBlocks;
+import com.enphia.farmingplus.blocks.custom.PlanterBlock;
 import com.enphia.farmingplus.components.ModComponents;
 import com.enphia.farmingplus.items.ModItems;
 import net.minecraft.block.Block;
@@ -46,6 +47,18 @@ public abstract class PlanterCropBlock extends CropBlock {
 		return world.getBlockState(pos.down()).isOf(ModBlocks.PLANTER);
 	}
 
+	protected boolean isFertilized(World world, BlockPos pos) {
+		return isInPlanter(world, pos) && world.getBlockState(pos.down()).get(PlanterBlock.FERTILIZED);
+	}
+
+	// The fertilizer is used up when the crop ripens.
+	protected void useUpFertilizer(World world, BlockPos pos) {
+		BlockState after = world.getBlockState(pos);
+		if (isFertilized(world, pos) && after.isOf(this) && isMature(after)) {
+			world.setBlockState(pos.down(), world.getBlockState(pos.down()).with(PlanterBlock.FERTILIZED, false));
+		}
+	}
+
 	protected boolean allowsFarmland() {
 		return false;
 	}
@@ -59,28 +72,40 @@ public abstract class PlanterCropBlock extends CropBlock {
 	@Override
 	public void applyGrowth(World world, BlockPos pos, BlockState state) {
 		boolean wasWatered = state.get(WATERED);
+
 		super.applyGrowth(world, pos, state);
 		if (world.getBlockState(pos).isOf(this) && wasWatered){
 			world.setBlockState(pos, world.getBlockState(pos).with(WATERED, true));
 		}
-		if (state.get(AGE) < MAX_AGE) {
-			world.setBlockState(pos, state.with(AGE, state.get(AGE) + 1), 2);
-		}
+
+		useUpFertilizer(world, pos);
+
 	}
 
 	@Override
 	protected void randomTick(BlockState state, ServerWorld world, BlockPos pos, Random random) {
-		boolean wasWatered = state.get(WATERED);
-		super.randomTick(state, world, pos, random);
-		if (world.getBlockState(pos).isOf(this) && wasWatered){
-			world.setBlockState(pos, world.getBlockState(pos).with(WATERED, true));
-		}
-		if (state.get(AGE) < MAX_AGE) {
-			if (random.nextInt(5) == 0) {
-				world.setBlockState(pos, state.with(AGE, state.get(AGE) + 1), 2);
+		int attempts = isFertilized(world, pos) ? FERTILIZER_MULTIPLIER : 1;
+
+		for (int i = 0; i < attempts; i++) {
+			// The first attempt may have changed or removed the crop, so always read the current state.
+			BlockState current = world.getBlockState(pos);
+			if (!current.isOf(this)) {
+				return;
+			}
+			boolean wasWatered = current.get(WATERED);
+			super.randomTick(current, world, pos, random);
+
+			// withAge() inside super rebuilds the state and wipes WATERED, so put it back after every attempt.
+			BlockState grown = world.getBlockState(pos);
+			if (wasWatered && grown.isOf(this)) {
+				world.setBlockState(pos, grown.with(WATERED, true));
 			}
 		}
+
+		useUpFertilizer(world, pos);
 	}
+
+	protected static final int FERTILIZER_MULTIPLIER = 2;
 
 	@Override
 	protected boolean canPlantOnTop(BlockState floor, BlockView world, BlockPos pos) {

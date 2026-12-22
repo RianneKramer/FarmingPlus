@@ -3,8 +3,10 @@ package com.enphia.farmingplus.blocks;
 import com.enphia.farmingplus.FarmingPlus;
 import com.enphia.farmingplus.blocks.crops.StrawberryBushBlock;
 import com.enphia.farmingplus.blocks.crops.TomatoCropBlock;
-import com.enphia.farmingplus.blocks.crops.WildStrawberryBushBlock;
+import com.enphia.farmingplus.blocks.bushes.WildStrawberryBushBlock;
 import java.util.function.Function;
+
+import com.enphia.farmingplus.blocks.custom.PlanterBlock;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.minecraft.block.AbstractBlock;
 import net.minecraft.block.Block;
@@ -22,7 +24,7 @@ public class ModBlocks {
 	public static final Block TOMATO_CROP = register("tomato_crop", TomatoCropBlock::new, AbstractBlock.Settings.copy(Blocks.WHEAT), false);
 	public static final Block STRAWBERRY_BUSH = register("strawberry_bush", StrawberryBushBlock::new, AbstractBlock.Settings.copy(Blocks.WHEAT), false);
 	public static final Block WILD_STRAWBERRY_BUSH = register("wild_strawberry_bush", WildStrawberryBushBlock::new, AbstractBlock.Settings.copy(Blocks.SWEET_BERRY_BUSH), false);
-	public static final Block PLANTER = register("planter", Block::new, AbstractBlock.Settings.copy(Blocks.COMPOSTER), true);
+	public static final Block PLANTER = register("planter", PlanterBlock::new, AbstractBlock.Settings.copy(Blocks.COMPOSTER), true);
 
 	private static Block register(String name, Function<Block.Settings, Block> blockFactory, Block.Settings settings, boolean shouldRegisterItem) {
 		RegistryKey<Block> blockKey = RegistryKey.of(RegistryKeys.BLOCK, Identifier.of(FarmingPlus.MOD_ID, name));

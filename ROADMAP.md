@@ -4,6 +4,11 @@ Farming Plus is everything up to the harvest. Everything after it belongs in a l
 
 Core split: **farmland is for bulk** (grains, sickle, fertilizer), **planters are for care** (vegetables, hand harvest, watering can).
 
+## Versioning
+`Major.Minor.Patch`, with an `-alpha` suffix while in alpha. Work happens on the `dev` branch; a release is `dev` merged into `master` and tagged (e.g. `v0.1.1-alpha`).
+- **0.1.1-alpha**: wild strawberries, watering can, composting and tags (released or ready to release).
+- **0.2.0-alpha**: **Fertilizer** and **Fruit trees**. Everything else waits until these two are in.
+
 ## Done
 - [x] Tomato crop, seeds (from short and tall grass), tomato soup
 
@@ -18,6 +23,7 @@ Core split: **farmland is for bulk** (grains, sickle, fertilizer), **planters ar
   | Vegetables, e.g. carrots | 2 | e.g. 5 |
 
 - [x] **Planter recipe** (the planter is currently only obtainable from the creative tab)
+- [x] **Planter model and textures**: like the vanilla composter, the soil sits 1 pixel lower than the rim so crops appear to sit in it. Hand-written model JSON (`planter` and `planter_fertilized`, in `src/main/resources`), blockstate and item model by datagen, separate soil, fertilized soil and rim textures.
 - [x] **Watering can** (item, fill from water and cauldron, bar and tooltip, watering a planter crop, +1 tomato on harvest and prune, resets on prune, recipe with a new Sprinkler Head crafting item, water particles; tested in-game. Watered textures are for later): used on a planted crop in a planter for better yield. Planters only for now. Decisions:
   - Recipe: bucket + iron nugget + **Sprinkler Head** (a plain crafting item, no behaviour, made from 3 iron ingots in a diagonal).
   - The can has a capacity (e.g. 8 uses, stored on the item) and is refilled by right-clicking water or a water cauldron. A cauldron gives up water in proportion to how much the can has room for.
@@ -26,7 +32,12 @@ Core split: **farmland is for bulk** (grains, sickle, fertilizer), **planters ar
   - State is a `WATERED` boolean block property on the crop. If it ever needs more than on/off, move it to a block entity. Datagen's `registerCrop` only knows `AGE`, so it needs adjusting.
   - Watered resets on harvest and on pruning.
   - Water particles on use for now. Watered textures later.
-- [ ] **Fertilizer**: applied to farmland *before* planting, speeds up growth. Used up when the crop ripens, then reapply.
+- [~] **Fertilizer** (v0.2.0; done: item, sprite, recipe, `FERTILIZED` planter property, applying it to an empty planter, 2x growth for our crops in a planter, used up when the crop ripens; fertilized planter model and soil texture, also used up when bone meal ripens the crop; tested in-game. To do: farmland (mixin), vanilla crops, composter drop): applied to farmland or a planter *before* planting, speeds up growth. Used up when the crop ripens, then reapply. Decisions:
+  - One fertilizer item for now.
+  - Works on both farmland and planters. Growth boost is a fixed multiplier.
+  - Applied by right-clicking the soil with the item. The planter is our own block, so it gets a `FERTILIZED` property first. Farmland is vanilla and needs a mixin, so that comes after the planter works.
+  - Recipe for 0.2.0: a plain crafting recipe (bone meal + rotten flesh + dirt). Later: a full composter also drops fertilizer (needs a mixin on the composter), and cows drop it in Husbandry Plus.
+  - Build order: item, recipe and sprite; planter property and applying it; growth boost for our crops; farmland (mixin); composter drop (optional, later).
 - [x] **Pruning shears**: right-click a ripe tomato plant in a **planter** (not farmland, for now) to get a fixed 5 tomatoes. The plant goes back 2 growth stages instead of breaking (like a sweet berry bush), so it keeps producing. After roughly 5-10 prunings the plant breaks and must be replanted; each pruning has a random chance to destroy the plant. The shears lose 1 durability per pruning, unripe plants can't be pruned, and the age the plant drops back to is set per crop so it lines up with the sprites. Counts as a harvesting tool for Fortune.
 - [ ] **Skills** (big, needs saved player data, plan it after hydration-style data is understood): e.g. a Pruning skill that lowers the chance a plant breaks when pruned.
 - [x] **Strawberry bush** (Strawberry Bush block, planter only, built on the shared `PlanterCropBlock` base class; Wild Strawberry Bush block with growth, bone meal, right-click harvest and an empty loot table; sprites; world generation in plains, forest and birch forest; tested in-game): two blocks. Decisions:
@@ -36,13 +47,24 @@ Core split: **farmland is for bulk** (grains, sickle, fertilizer), **planters ar
   - Pruning shears work on it: higher yield, with a chance to break the bush.
   - 4 growth stages for each bush. Sprites are drawn by a subagent (see the sprite rules in memory); all code is written by Rianne.
   - Build order: Strawberry Bush block first (testable with `/give`), then the wild bush and its harvesting, then world generation, then pruning.
-- [ ] **Fruit trees**: e.g. apple + sapling = apple tree sapling, with a higher apple yield than oak. Same idea for other fruits.
+- [ ] **Fruit trees** (v0.2.0): e.g. apple + sapling = apple tree sapling, with a higher apple yield than oak. Same idea for other fruits.
 
 - [ ] **Seed extraction station**: some seeds drop from grass, others must be extracted from a naturally found crop in this workstation. Only interesting once there are more crops, so after a bigger variety exists.
 - [ ] **Seed and crop bundle**: a bundle that only holds seeds and crops. To be defined more clearly later.
 
-## Cooking Plus (sibling mod, after the above)
+- [ ] **Codex** (after v0.2.0, design questions still open): an in-game book of crop knowledge. Using or growing a crop unlocks entries, such as the best environment for it to grow in and a list of the recipes it can be used in. Open questions to settle before building: how entries unlock, what the book looks like (item with a screen, or something else), whether it needs saved player data (shares that with Skills), where recipe lists come from, and how it extends to later crops and mods.
+
+## Sibling mods (after the above)
+Farming Plus comes first and is brought to a more complete state before any of these start.
+
+### Cooking Plus
 - [ ] Knife and food preparation (cut tomatoes for a BLT), workstations
 - [ ] Drinks
 - [ ] Spoilage after X Minecraft days, slower in a chest (later a cooler); spoiled food gives Poison and Hunger
 - [ ] Hydration bar behind a gamerule; with the gamerule off, drinks add nutrition instead (build last)
+
+### Husbandry Plus
+- [ ] Everything to do with mobs and animals. Not designed yet.
+
+### Seasons
+- [ ] Adds seasons to the game. Certain crops wilt and die during a specific season. Not designed yet; it will need per-crop season data, which the Codex's "best environment" entry could share.

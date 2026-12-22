@@ -30,6 +30,8 @@ public class ModItems {
 
 	public static final Item SPRINKLER_HEAD = register("sprinkler_head", Item::new, new Item.Settings());
 
+	public static final Item FERTILIZER = register("fertilizer", Item::new, new Item.Settings());
+
 	public static Item register(String name, Function<Item.Settings, Item> itemFactory, Item.Settings settings) {
 		// Create item key
 		RegistryKey<Item> itemKey = RegistryKey.of(RegistryKeys.ITEM, Identifier.of(FarmingPlus.MOD_ID, name));
@@ -63,6 +65,7 @@ public class ModItems {
 
 		ItemGroupEvents.modifyEntriesEvent(ItemGroups.INGREDIENTS).register(entries -> {
 			entries.add(SPRINKLER_HEAD);
+			entries.add(FERTILIZER);
 		});
 
 		compostingChance(TOMATO, 0.65F);

@@ -1,7 +1,10 @@
 {
   "variants": {
-    "": {
+    "fertilized=false": {
       "model": "farmingplus:block/planter"
+    },
+    "fertilized=true": {
+      "model": "farmingplus:block/planter_fertilized"
     }
   }
 }
