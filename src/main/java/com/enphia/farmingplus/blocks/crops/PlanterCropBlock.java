@@ -16,6 +16,7 @@ import net.minecraft.server.world.ServerWorld;
 import net.minecraft.state.StateManager;
 import net.minecraft.state.property.BooleanProperty;
 import net.minecraft.state.property.Properties;
+import net.minecraft.text.Text;
 import net.minecraft.util.ActionResult;
 import net.minecraft.util.Hand;
 import net.minecraft.util.hit.BlockHitResult;
@@ -120,38 +121,50 @@ public abstract class PlanterCropBlock extends CropBlock {
 
 	@Override
 	protected ActionResult onUseWithItem(ItemStack stack, BlockState state, World world, BlockPos pos, PlayerEntity player, Hand hand, BlockHitResult hit) {
-		if (stack.isOf(ModItems.PRUNING_SHEARS) && this.isMature(state) && isInPlanter(world, pos)) {
-			if (!world.isClient()) {
-				boolean wasWatered = state.get(WATERED);
-				Block.dropStack(world, pos, new ItemStack(getHarvestItem(), PRUNE_DROPS));
-				if (world.getBlockState(pos).isOf(this) && wasWatered) {
-					Block.dropStack(world, pos, new ItemStack(getHarvestItem(), WATERING_BONUS));
-				}
-				if (breaksCrop(world)) {
-					world.setBlockState(pos, Blocks.AIR.getDefaultState());
-				} else {
-					world.setBlockState(pos, state.with(AGE, PRUNED_AGE).with(WATERED, false));
-				}
+		if (!isInPlanter(world, pos)) {
+			return super.onUseWithItem(stack, state, world, pos, player, hand, hit);
+		}
+
+		if (world.isClient()) {
+			return ActionResult.SUCCESS;
+		}
+
+		if (stack.isOf(ModItems.PRUNING_SHEARS) && this.isMature(state)) {
+			boolean wasWatered = state.get(WATERED);
+			Block.dropStack(world, pos, new ItemStack(getHarvestItem(), PRUNE_DROPS));
+			if (world.getBlockState(pos).isOf(this) && wasWatered) {
+				Block.dropStack(world, pos, new ItemStack(getHarvestItem(), WATERING_BONUS));
+			}
+			if (breaksCrop(world)) {
+				world.setBlockState(pos, Blocks.AIR.getDefaultState());
+			} else {
+				world.setBlockState(pos, state.with(AGE, PRUNED_AGE).with(WATERED, false));
 			}
 			stack.damage(1, player, hand);
 			return ActionResult.SUCCESS;
 		}
 
-		if (isInPlanter(world, pos) && stack.isOf(ModItems.WATERING_CAN) && !state.get(WATERED) && stack.getOrDefault(ModComponents.WATER_LEVEL, 0) > 0) {
-			if (!world.isClient()) {
-				world.setBlockState(pos, state.with(WATERED, true));
-				stack.set(ModComponents.WATER_LEVEL, stack.getOrDefault(ModComponents.WATER_LEVEL, 0) - 1);
-				if (world instanceof ServerWorld serverWorld) {
-					serverWorld.spawnParticles(ParticleTypes.SPLASH,
-							pos.getX() + .5, pos.getY() + 0.5F, pos.getZ() + .5,
-							10,
-							0.5F, 0.1F, 0.5F,
-							0.0F);
-				}
+		if (stack.isOf(ModItems.WATERING_CAN)) {
+			if (stack.getOrDefault(ModComponents.WATER_LEVEL, 0) == 0) {
+				player.sendMessage(Text.translatable("farmingplus.message.is_empty", stack.getName()), true);
+				return ActionResult.SUCCESS;
+			}
+
+			if (state.get(WATERED)) {
+				player.sendMessage(Text.translatable("farmingplus.message.already_watered", this.getName()), true);
+				return ActionResult.SUCCESS;
+			}
+			world.setBlockState(pos, state.with(WATERED, true));
+			stack.set(ModComponents.WATER_LEVEL, stack.getOrDefault(ModComponents.WATER_LEVEL, 0) - 1);
+			if (world instanceof ServerWorld serverWorld) {
+				serverWorld.spawnParticles(ParticleTypes.SPLASH,
+						pos.getX() + .5, pos.getY() + 0.5F, pos.getZ() + .5,
+						10,
+						0.5F, 0.1F, 0.5F,
+						0.0F);
 			}
 			return ActionResult.SUCCESS;
 		}
-
 		return super.onUseWithItem(stack, state, world, pos, player, hand, hit);
 	}
 }

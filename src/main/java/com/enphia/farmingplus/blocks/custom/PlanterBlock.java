@@ -12,6 +12,7 @@ import net.minecraft.sound.SoundCategory;
 import net.minecraft.sound.SoundEvents;
 import net.minecraft.state.StateManager;
 import net.minecraft.state.property.BooleanProperty;
+import net.minecraft.text.Text;
 import net.minecraft.util.ActionResult;
 import net.minecraft.util.Hand;
 import net.minecraft.util.hit.BlockHitResult;
@@ -35,22 +36,35 @@ public class PlanterBlock extends Block {
 
     @Override
     protected ActionResult onUseWithItem(ItemStack stack, BlockState state, World world, BlockPos pos, PlayerEntity player, Hand hand, BlockHitResult hit) {
-        BlockState aboveBlockState = world.getBlockState(pos.up());
-        if (!state.get(FERTILIZED) && stack.isOf(ModItems.FERTILIZER) && aboveBlockState.isAir()) {
-            if (!world.isClient()) {
-                stack.decrementUnlessCreative(1, player);
-                world.setBlockState(pos, state.with(FERTILIZED, true), 2);
-                world.playSound(null, pos, SoundEvents.ITEM_BONE_MEAL_USE, SoundCategory.BLOCKS, 1.0F, 1.0F);
-                if (world instanceof ServerWorld serverWorld) {
-                    serverWorld.spawnParticles(ParticleTypes.HAPPY_VILLAGER,
-                            pos.getX() + 0.5F, pos.getY() + 1.25F, pos.getZ() + 0.5F,
-                            10,
-                            0.25F, 0.1F, 0.25F,
-                            0.0F);
-                }
-            }
+        if (!stack.isOf(ModItems.FERTILIZER)) {
+            return super.onUseWithItem(stack, state, world, pos, player, hand, hit);
+        }
+
+        if (world.isClient()) {
             return ActionResult.SUCCESS;
         }
-        return super.onUseWithItem(stack, state, world, pos, player, hand, hit);
+
+        if (state.get(FERTILIZED)) {
+            player.sendMessage(Text.translatable("farmingplus.message.already_fertilized", this.getName()), true);
+            return ActionResult.SUCCESS;
+        }
+
+        BlockState aboveBlockState = world.getBlockState(pos.up());
+        if (!aboveBlockState.isAir()) {
+            player.sendMessage(Text.translatable("farmingplus.message.cannot_fertilize"), true);
+            return ActionResult.SUCCESS;
+        }
+
+        stack.decrementUnlessCreative(1, player);
+        world.setBlockState(pos, state.with(FERTILIZED, true), 2);
+        world.playSound(null, pos, SoundEvents.ITEM_BONE_MEAL_USE, SoundCategory.BLOCKS, 1.0F, 1.0F);
+        if (world instanceof ServerWorld serverWorld) {
+            serverWorld.spawnParticles(ParticleTypes.HAPPY_VILLAGER,
+                    pos.getX() + 0.5F, pos.getY() + 1.25F, pos.getZ() + 0.5F,
+                    10,
+                    0.25F, 0.1F, 0.25F,
+                    0.0F);
+        }
+        return ActionResult.SUCCESS;
     }
 }

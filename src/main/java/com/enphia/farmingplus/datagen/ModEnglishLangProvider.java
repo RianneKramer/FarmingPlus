@@ -33,5 +33,9 @@ public class ModEnglishLangProvider extends FabricLanguageProvider {
 		translationBuilder.add("block.farmingplus.planter", "Planter");
 
 		translationBuilder.add("farmingplus.watering_can.tooltip", "Water: %s/%s");
+		translationBuilder.add("farmingplus.message.already_fertilized", "This %s is already fertilized");
+		translationBuilder.add("farmingplus.message.cannot_fertilize", "Can't fertilize with a crop on top");
+		translationBuilder.add("farmingplus.message.already_watered", "This %s is already watered");
+		translationBuilder.add("farmingplus.message.is_empty", "%s is empty");
 	}
 }
