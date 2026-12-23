@@ -47,7 +47,10 @@ Core split: **farmland is for bulk** (grains, sickle, fertilizer), **planters ar
   - Pruning shears work on it: higher yield, with a chance to break the bush.
   - 4 growth stages for each bush. Sprites are drawn by a subagent (see the sprite rules in memory); all code is written by Rianne.
   - Build order: Strawberry Bush block first (testable with `/give`), then the wild bush and its harvesting, then world generation, then pruning.
-- [ ] **Fruit trees** (v0.2.0): e.g. apple + sapling = apple tree sapling, with a higher apple yield than oak. Same idea for other fruits.
+- [x] **Fruit trees** (v0.2.0): e.g. apple + sapling = apple tree sapling, with a higher apple yield than oak. Same idea for other fruits.
+  - Decisions: **apple only** for 0.2.0 (other fruits later). Fruit ripens on the leaves in stages and is **picked by right-click**; the fruit then regrows. The better sapling is **crafted** (apple + sapling); yield is a property of the tree type. **Planted only**, no wild trees for now.
+  - Done and tested: `AppleLeavesBlock` (3 fruit stages, growth, right-click harvest, tinted falling-leaf particle), fruit overlay sprites, models, blockstate, biome tint (block) and constant tint (item), leaves loot and tags, apple sapling (sprite, model, loot, tag, recipe: apple + oak sapling), tree shape (vanilla oak size, ~50% apple leaves / 50% oak leaves).
+  - Build order: fruit leaves block with an age property (testable with `/give` and bone meal), then harvesting, then the sapling and the tree shape (configured feature), then the recipe, then sprites and lang.
 
 - [ ] **Seed extraction station**: some seeds drop from grass, others must be extracted from a naturally found crop in this workstation. Only interesting once there are more crops, so after a bigger variety exists.
 - [ ] **Seed and crop bundle**: a bundle that only holds seeds and crops. To be defined more clearly later.

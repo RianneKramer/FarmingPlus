@@ -3,13 +3,13 @@ package com.enphia.farmingplus.datagen;
 import com.enphia.farmingplus.blocks.ModBlocks;
 import com.enphia.farmingplus.blocks.crops.PlanterCropBlock;
 import com.enphia.farmingplus.items.ModItems;
-import java.util.concurrent.CompletableFuture;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricBlockLootTableProvider;
 import net.minecraft.block.Block;
 import net.minecraft.block.CropBlock;
 import net.minecraft.enchantment.Enchantments;
 import net.minecraft.item.Item;
+import net.minecraft.item.Items;
 import net.minecraft.loot.LootPool;
 import net.minecraft.loot.LootTable;
 import net.minecraft.loot.condition.BlockStatePropertyLootCondition;
@@ -24,7 +24,10 @@ import net.minecraft.predicate.StatePredicate;
 import net.minecraft.predicate.entity.LocationPredicate;
 import net.minecraft.registry.RegistryKeys;
 import net.minecraft.registry.RegistryWrapper;
+import net.minecraft.state.property.Properties;
 import net.minecraft.util.math.BlockPos;
+
+import java.util.concurrent.CompletableFuture;
 
 public class ModBlockLootTableProvider extends FabricBlockLootTableProvider {
 	public ModBlockLootTableProvider(FabricDataOutput dataOutput, CompletableFuture<RegistryWrapper.WrapperLookup> registryLookup) {
@@ -39,6 +42,16 @@ public class ModBlockLootTableProvider extends FabricBlockLootTableProvider {
 		addDrop(ModBlocks.WILD_STRAWBERRY_BUSH, LootTable.builder());
 
 		addDrop(ModBlocks.PLANTER);
+		addDrop(ModBlocks.APPLE_SAPLING);
+
+		BlockStatePropertyLootCondition.Builder ripeLeave = BlockStatePropertyLootCondition.builder(ModBlocks.APPLE_LEAVES)
+				.properties(StatePredicate.Builder.create().exactMatch(Properties.AGE_2, Properties.AGE_2_MAX));
+		LootPool.Builder builder = LootPool.builder()
+				.rolls(ConstantLootNumberProvider.create(1.0F))
+				.conditionally(ripeLeave)
+				.with(ItemEntry.builder(Items.APPLE));
+
+		addDrop(ModBlocks.APPLE_LEAVES, leavesDrops(ModBlocks.APPLE_LEAVES, ModBlocks.APPLE_SAPLING, 0F).pool(builder));
 	}
 
 	// Loot table for a crop that grows in a planter: normal drops, +3 on a planter, +1 when watered.

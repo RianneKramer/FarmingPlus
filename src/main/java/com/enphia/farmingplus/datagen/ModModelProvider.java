@@ -11,7 +11,6 @@ import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.minecraft.client.data.*;
 import net.minecraft.client.render.model.json.WeightedVariant;
 import net.minecraft.state.property.Properties;
-import net.minecraft.util.Identifier;
 
 public class ModModelProvider extends FabricModelProvider {
 	public ModModelProvider(FabricDataOutput output) {
@@ -33,6 +32,18 @@ public class ModModelProvider extends FabricModelProvider {
 						.with(BlockStateModelGenerator.createBooleanModelMap(PlanterBlock.FERTILIZED, planterTrueModel, planterFalseModel)));
 
 		blockStateModelGenerator.registerParentedItemModel(ModBlocks.PLANTER, FarmingPlus.id("block/planter"));
+
+		WeightedVariant appleLeavesStage0 = BlockStateModelGenerator.createWeightedVariant(FarmingPlus.id("block/apple_leaves_stage0"));
+		WeightedVariant appleLeavesStage1 = BlockStateModelGenerator.createWeightedVariant(FarmingPlus.id("block/apple_leaves_stage1"));
+		WeightedVariant appleLeavesStage2 = BlockStateModelGenerator.createWeightedVariant(FarmingPlus.id("block/apple_leaves_stage2"));
+
+		blockStateModelGenerator.blockStateCollector.accept(
+				VariantsBlockModelDefinitionCreator.of(ModBlocks.APPLE_LEAVES)
+						.with(BlockStateVariantMap.models(Properties.AGE_2).register(0, appleLeavesStage0).register(1, appleLeavesStage1).register(2, appleLeavesStage2))
+		);
+
+		blockStateModelGenerator.registerTintedItemModel(ModBlocks.APPLE_LEAVES, FarmingPlus.id("block/apple_leaves_stage2"), ItemModels.constantTintSource(0xFF48B518));
+		blockStateModelGenerator.registerTintableCross(ModBlocks.APPLE_SAPLING, BlockStateModelGenerator.CrossType.NOT_TINTED);
 	}
 
 	@Override

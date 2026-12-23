@@ -2,7 +2,6 @@ package com.enphia.farmingplus.datagen;
 
 import com.enphia.farmingplus.blocks.ModBlocks;
 import com.enphia.farmingplus.items.ModItems;
-import java.util.concurrent.CompletableFuture;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
 import net.minecraft.block.Blocks;
@@ -12,6 +11,8 @@ import net.minecraft.item.Items;
 import net.minecraft.recipe.book.RecipeCategory;
 import net.minecraft.registry.RegistryWrapper;
 import net.minecraft.registry.tag.ItemTags;
+
+import java.util.concurrent.CompletableFuture;
 
 public class ModRecipeProvider extends FabricRecipeProvider {
 	public ModRecipeProvider(FabricDataOutput output, CompletableFuture<RegistryWrapper.WrapperLookup> registriesFuture) {
@@ -35,6 +36,12 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 						.input(Blocks.DIRT)
 						.criterion(hasItem(Items.ROTTEN_FLESH), conditionsFromItem(Items.ROTTEN_FLESH))
 						.criterion(hasItem(Items.BONE_MEAL), conditionsFromItem(Items.BONE_MEAL))
+						.offerTo(exporter);
+
+				createShapeless(RecipeCategory.MISC, ModBlocks.APPLE_SAPLING, 1)
+						.input(Blocks.OAK_SAPLING)
+						.input(Items.APPLE)
+						.criterion(hasItem(Items.APPLE), conditionsFromItem(Items.APPLE))
 						.offerTo(exporter);
 
 				createShaped(RecipeCategory.TOOLS, ModItems.SICKLE, 1)

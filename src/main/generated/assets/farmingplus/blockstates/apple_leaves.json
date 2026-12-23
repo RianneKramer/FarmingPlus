@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "age=0": {
+      "model": "farmingplus:block/apple_leaves_stage0"
+    },
+    "age=1": {
+      "model": "farmingplus:block/apple_leaves_stage1"
+    },
+    "age=2": {
+      "model": "farmingplus:block/apple_leaves_stage2"
+    }
+  }
+}

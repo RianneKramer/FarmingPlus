@@ -15,7 +15,6 @@ import net.minecraft.particle.ParticleTypes;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.state.StateManager;
 import net.minecraft.state.property.BooleanProperty;
-import net.minecraft.state.property.Properties;
 import net.minecraft.text.Text;
 import net.minecraft.util.ActionResult;
 import net.minecraft.util.Hand;
@@ -80,7 +79,6 @@ public abstract class PlanterCropBlock extends CropBlock {
 		}
 
 		useUpFertilizer(world, pos);
-
 	}
 
 	@Override
