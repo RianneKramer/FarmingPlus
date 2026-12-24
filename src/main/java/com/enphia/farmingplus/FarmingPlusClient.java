@@ -23,11 +23,11 @@ public class FarmingPlusClient implements ClientModInitializer {
 		BlockRenderLayerMap.putBlock(ModBlocks.APPLE_SAPLING, BlockRenderLayer.CUTOUT);
 
 		ColorProviderRegistry.BLOCK.register((state, world, pos, tintIndex) -> {
-            if (world == null || pos == null) {
-                return FoliageColors.DEFAULT;
-            }
-            return BiomeColors.getFoliageColor(world, pos);
-        }, ModBlocks.APPLE_LEAVES);
+			if (world == null || pos == null) {
+				return FoliageColors.DEFAULT;
+			}
+			return BiomeColors.getFoliageColor(world, pos);
+		}, ModBlocks.APPLE_LEAVES);
 
 
 		// Runs every time any item's tooltip is built, so we only act on the watering can.

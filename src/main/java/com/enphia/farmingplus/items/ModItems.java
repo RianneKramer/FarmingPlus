@@ -6,6 +6,7 @@ import com.enphia.farmingplus.components.ModComponents;
 import com.enphia.farmingplus.items.custom.PruningShearsItem;
 import com.enphia.farmingplus.items.custom.SickleItem;
 import com.enphia.farmingplus.items.custom.WateringCanItem;
+import java.util.function.Function;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.fabricmc.fabric.api.registry.CompostingChanceRegistry;
 import net.minecraft.item.BlockItem;
@@ -17,8 +18,6 @@ import net.minecraft.registry.Registry;
 import net.minecraft.registry.RegistryKey;
 import net.minecraft.registry.RegistryKeys;
 import net.minecraft.util.Identifier;
-
-import java.util.function.Function;
 
 public class ModItems {
 

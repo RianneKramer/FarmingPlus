@@ -13,16 +13,16 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(FarmlandBlock.class)
 public abstract class FarmlandBlockMixin extends Block{
-    public FarmlandBlockMixin(Settings settings) {
-        super(settings);
-    }
+	public FarmlandBlockMixin(Settings settings) {
+		super(settings);
+	}
 
-    @Inject(at = @At("TAIL"), method = "appendProperties")
-    private void farmingplus$appendFertilizedProperty(StateManager.Builder<Block, BlockState> builder, CallbackInfo ci) {
-        builder.add(ModAttachments.FERTILIZED);
-    }
-    @Inject(method = "<init>", at = @At("TAIL"))
-    private void farmingplus$onConstruct(AbstractBlock.Settings settings, CallbackInfo ci){
-        setDefaultState(getDefaultState().with(ModAttachments.FERTILIZED, false));
-    }
+	@Inject(at = @At("TAIL"), method = "appendProperties")
+	private void farmingplus$appendFertilizedProperty(StateManager.Builder<Block, BlockState> builder, CallbackInfo ci) {
+		builder.add(ModAttachments.FERTILIZED);
+	}
+	@Inject(method = "<init>", at = @At("TAIL"))
+	private void farmingplus$onConstruct(AbstractBlock.Settings settings, CallbackInfo ci){
+		setDefaultState(getDefaultState().with(ModAttachments.FERTILIZED, false));
+	}
 }

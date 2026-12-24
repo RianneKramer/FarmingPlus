@@ -2,6 +2,7 @@ package com.enphia.farmingplus.worldgen;
 
 import com.enphia.farmingplus.FarmingPlus;
 import com.enphia.farmingplus.blocks.ModBlocks;
+import java.util.List;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.Blocks;
@@ -18,8 +19,6 @@ import net.minecraft.world.gen.foliage.BlobFoliagePlacer;
 import net.minecraft.world.gen.stateprovider.BlockStateProvider;
 import net.minecraft.world.gen.stateprovider.WeightedBlockStateProvider;
 import net.minecraft.world.gen.trunk.StraightTrunkPlacer;
-
-import java.util.List;
 
 public class ModConfiguredFeatures {
 	public static final RegistryKey<ConfiguredFeature<?, ?>> WILD_STRAWBERRY_BUSH_PATCH = registryKey("wild_strawberry_patch");

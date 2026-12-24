@@ -7,6 +7,7 @@ import com.enphia.farmingplus.blocks.crops.TomatoCropBlock;
 import com.enphia.farmingplus.blocks.custom.PlanterBlock;
 import com.enphia.farmingplus.blocks.trees.AppleLeavesBlock;
 import com.enphia.farmingplus.blocks.trees.AppleSaplingBlock;
+import java.util.function.Function;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.minecraft.block.AbstractBlock;
 import net.minecraft.block.Block;
@@ -19,8 +20,6 @@ import net.minecraft.registry.Registry;
 import net.minecraft.registry.RegistryKey;
 import net.minecraft.registry.RegistryKeys;
 import net.minecraft.util.Identifier;
-
-import java.util.function.Function;
 
 public class ModBlocks {
 	public static final Block TOMATO_CROP = register("tomato_crop", TomatoCropBlock::new, AbstractBlock.Settings.copy(Blocks.WHEAT), false);

@@ -4,10 +4,7 @@ import com.enphia.farmingplus.blocks.ModBlocks;
 import com.enphia.farmingplus.blocks.custom.PlanterBlock;
 import com.enphia.farmingplus.components.ModComponents;
 import com.enphia.farmingplus.items.ModItems;
-import net.minecraft.block.Block;
-import net.minecraft.block.BlockState;
-import net.minecraft.block.Blocks;
-import net.minecraft.block.CropBlock;
+import net.minecraft.block.*;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
@@ -65,6 +62,11 @@ public abstract class PlanterCropBlock extends CropBlock {
 		return false;
 	}
 
+	protected boolean isOnHydratedFarmland(World world, BlockPos pos) {
+		BlockState blockBelow = world.getBlockState(pos.down());
+		return blockBelow.isOf(Blocks.FARMLAND) && blockBelow.get(FarmlandBlock.MOISTURE) == FarmlandBlock.MAX_MOISTURE;
+	}
+
 	@Override
 	protected void appendProperties(StateManager.Builder<Block, BlockState> builder) {
 		super.appendProperties(builder);
@@ -101,6 +103,11 @@ public abstract class PlanterCropBlock extends CropBlock {
 			if (wasWatered && grown.isOf(this)) {
 				world.setBlockState(pos, grown.with(WATERED, true));
 			}
+		}
+
+		BlockState afterLoopState = world.getBlockState(pos);
+		if (afterLoopState.isOf(this) && isOnHydratedFarmland(world, pos) && !afterLoopState.get(WATERED)) {
+			world.setBlockState(pos, afterLoopState.with(WATERED, true));
 		}
 
 		useUpFertilizer(world, pos);
