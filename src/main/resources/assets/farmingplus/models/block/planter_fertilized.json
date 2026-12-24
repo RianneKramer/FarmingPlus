@@ -1,0 +1,10 @@
+{
+  "parent": "farmingplus:block/planter",
+  "textures": {
+    "particle": "farmingplus:block/planter",
+    "top": "farmingplus:block/planter_top",
+    "bottom": "farmingplus:block/planter",
+    "side": "farmingplus:block/planter",
+    "inside": "farmingplus:block/planter_soil_fertilized"
+  }
+}

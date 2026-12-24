@@ -22,6 +22,7 @@ public class ModEnglishLangProvider extends FabricLanguageProvider {
 		translationBuilder.add("item.farmingplus.pruning_shears", "Pruning Shears");
 		translationBuilder.add("item.farmingplus.watering_can", "Watering Can");
 		translationBuilder.add("item.farmingplus.sprinkler_head", "Sprinkler Head");
+		translationBuilder.add("item.farmingplus.fertilizer", "Fertilizer");
 
 		translationBuilder.add("block.farmingplus.tomato_crop", "Tomato Crop");
 		translationBuilder.add("block.farmingplus.strawberry_bush", "Strawberry Bush");
@@ -29,6 +30,13 @@ public class ModEnglishLangProvider extends FabricLanguageProvider {
 
 		translationBuilder.add("block.farmingplus.planter", "Planter");
 
+		translationBuilder.add("block.farmingplus.apple_leaves", "Apple Leaves");
+		translationBuilder.add("block.farmingplus.apple_sapling", "Apple Sapling");
+
 		translationBuilder.add("farmingplus.watering_can.tooltip", "Water: %s/%s");
+		translationBuilder.add("farmingplus.message.already_fertilized", "This %s is already fertilized");
+		translationBuilder.add("farmingplus.message.cannot_fertilize", "Can't fertilize with a crop on top");
+		translationBuilder.add("farmingplus.message.already_watered", "This %s is already watered");
+		translationBuilder.add("farmingplus.message.is_empty", "%s is empty");
 	}
 }

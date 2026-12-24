@@ -7,8 +7,11 @@ import com.enphia.farmingplus.items.custom.WateringCanItem;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
 import net.fabricmc.fabric.api.client.rendering.v1.BlockRenderLayerMap;
+import net.fabricmc.fabric.api.client.rendering.v1.ColorProviderRegistry;
+import net.minecraft.client.color.world.BiomeColors;
 import net.minecraft.client.render.BlockRenderLayer;
 import net.minecraft.text.Text;
+import net.minecraft.world.biome.FoliageColors;
 
 public class FarmingPlusClient implements ClientModInitializer {
 	@Override
@@ -16,6 +19,16 @@ public class FarmingPlusClient implements ClientModInitializer {
 		BlockRenderLayerMap.putBlock(ModBlocks.TOMATO_CROP, BlockRenderLayer.CUTOUT);
 		BlockRenderLayerMap.putBlock(ModBlocks.STRAWBERRY_BUSH, BlockRenderLayer.CUTOUT);
 		BlockRenderLayerMap.putBlock(ModBlocks.WILD_STRAWBERRY_BUSH, BlockRenderLayer.CUTOUT);
+		BlockRenderLayerMap.putBlock(ModBlocks.APPLE_LEAVES, BlockRenderLayer.CUTOUT);
+		BlockRenderLayerMap.putBlock(ModBlocks.APPLE_SAPLING, BlockRenderLayer.CUTOUT);
+
+		ColorProviderRegistry.BLOCK.register((state, world, pos, tintIndex) -> {
+			if (world == null || pos == null) {
+				return FoliageColors.DEFAULT;
+			}
+			return BiomeColors.getFoliageColor(world, pos);
+		}, ModBlocks.APPLE_LEAVES);
+
 
 		// Runs every time any item's tooltip is built, so we only act on the watering can.
 		ItemTooltipCallback.EVENT.register((stack, context, flag, lines) -> {

@@ -9,7 +9,10 @@ import com.enphia.farmingplus.items.custom.WateringCanItem;
 import java.util.function.Function;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.fabricmc.fabric.api.registry.CompostingChanceRegistry;
-import net.minecraft.item.*;
+import net.minecraft.item.BlockItem;
+import net.minecraft.item.Item;
+import net.minecraft.item.ItemGroups;
+import net.minecraft.item.Items;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
 import net.minecraft.registry.RegistryKey;
@@ -29,6 +32,8 @@ public class ModItems {
 	public static final Item STRAWBERRY_SEEDS = register("strawberry_seeds", settings -> new BlockItem(ModBlocks.STRAWBERRY_BUSH, settings), new Item.Settings().useItemPrefixedTranslationKey());
 
 	public static final Item SPRINKLER_HEAD = register("sprinkler_head", Item::new, new Item.Settings());
+
+	public static final Item FERTILIZER = register("fertilizer", Item::new, new Item.Settings());
 
 	public static Item register(String name, Function<Item.Settings, Item> itemFactory, Item.Settings settings) {
 		// Create item key
@@ -63,6 +68,7 @@ public class ModItems {
 
 		ItemGroupEvents.modifyEntriesEvent(ItemGroups.INGREDIENTS).register(entries -> {
 			entries.add(SPRINKLER_HEAD);
+			entries.add(FERTILIZER);
 		});
 
 		compostingChance(TOMATO, 0.65F);

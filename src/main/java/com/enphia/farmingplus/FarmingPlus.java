@@ -1,5 +1,6 @@
 package com.enphia.farmingplus;
 
+import com.enphia.farmingplus.attachments.ModAttachments;
 import com.enphia.farmingplus.blocks.ModBlocks;
 import com.enphia.farmingplus.components.ModComponents;
 import com.enphia.farmingplus.items.ModItems;
@@ -34,6 +35,8 @@ public class FarmingPlus implements ModInitializer {
 		ModLootTableModifiers.modifyLootTables();
 
 		ModWorldGeneration.initialize();
+
+		ModAttachments.initialize();
 	}
 
 	public static Identifier id(String path) {

@@ -20,6 +20,9 @@ public class ModBlockTagProvider extends FabricTagProvider.BlockTagProvider {
 		valueLookupBuilder(BlockTags.AXE_MINEABLE)
 				.add(ModBlocks.PLANTER);
 
+		valueLookupBuilder(BlockTags.HOE_MINEABLE)
+				.add(ModBlocks.APPLE_LEAVES);
+
 		valueLookupBuilder(BlockTags.CROPS)
 				.add(ModBlocks.TOMATO_CROP)
 				.add(ModBlocks.STRAWBERRY_BUSH);
@@ -28,5 +31,11 @@ public class ModBlockTagProvider extends FabricTagProvider.BlockTagProvider {
 		valueLookupBuilder(BlockTags.BEE_GROWABLES)
 				.add(ModBlocks.TOMATO_CROP)
 				.add(ModBlocks.STRAWBERRY_BUSH);
+
+		valueLookupBuilder(BlockTags.LEAVES)
+				.add(ModBlocks.APPLE_LEAVES);
+
+		valueLookupBuilder(BlockTags.SAPLINGS)
+				.add(ModBlocks.APPLE_SAPLING);
 	}
 }
