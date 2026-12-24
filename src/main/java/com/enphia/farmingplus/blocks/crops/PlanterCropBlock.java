@@ -25,19 +25,21 @@ import net.minecraft.world.BlockView;
 import net.minecraft.world.World;
 
 public abstract class PlanterCropBlock extends CropBlock {
-	protected PlanterCropBlock(Settings settings) {
-		super(settings);
-		setDefaultState(getDefaultState().with(WATERED, false));
-	}
-
-	protected abstract Item getHarvestItem();
-
 	public static final BooleanProperty WATERED = BooleanProperty.of("watered");
 	public static final int PRUNE_BREAK_CHANCE = 8;
 
 	protected static final int PRUNED_AGE = 5;
 	protected static final int PRUNE_DROPS = 5;
 	protected static final int WATERING_BONUS = 1;
+
+	protected static final int FERTILIZER_MULTIPLIER = 2;
+
+	protected PlanterCropBlock(Settings settings) {
+		super(settings);
+		setDefaultState(getDefaultState().with(WATERED, false));
+	}
+
+	protected abstract Item getHarvestItem();
 
 	protected boolean breaksCrop(World world) {
 		return world.random.nextInt(PRUNE_BREAK_CHANCE) == 0;
@@ -104,7 +106,6 @@ public abstract class PlanterCropBlock extends CropBlock {
 		useUpFertilizer(world, pos);
 	}
 
-	protected static final int FERTILIZER_MULTIPLIER = 2;
 
 	@Override
 	protected boolean canPlantOnTop(BlockState floor, BlockView world, BlockPos pos) {
